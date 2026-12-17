@@ -56,11 +56,11 @@ export const experience: ExperienceItem[] = [
   {
     org: 'Boundary.0 @ SJSU',
     role: 'Events Coordinator',
-    period: 'Aug 2024 – Present',
+    period: 'Aug 2024 – Aug 2025',
     type: 'Leadership',
     bullets: [
-      'Plan and organize all org events including meetings, networking sessions, and special collaborative projects.',
-      'Coordinate with external startups and partners for joint events and outreach.',
+      'Planned and organized all org events including meetings, networking sessions, and special collaborative projects.',
+      'Coordinated with external startups and partners for joint events and outreach.',
     ],
   },
   {

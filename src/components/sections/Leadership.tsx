@@ -39,10 +39,10 @@ const leadership = [
   {
     org: 'Boundary.0 @ SJSU',
     role: 'Events Coordinator',
-    period: 'Aug 2024 – Present',
+    period: 'Aug 2024 – Aug 2025',
     mission: 'TECH COMMUNITY',
     color: '#008b8b',
-    desc: 'Plan and organize all org events, networking sessions, and startup collaborations. Bridge SJSU students with the broader tech and startup ecosystem.',
+    desc: 'Planned and organized all org events, networking sessions, and startup collaborations. Bridged SJSU students with the broader tech and startup ecosystem.',
   },
   {
     org: 'Rewriting the Code',
