@@ -160,11 +160,7 @@ export default function PcbBoard() {
       ctx.textAlign = 'center'
       ctx.fillStyle = '#e8f4f8'
       ctx.font = '600 24px JetBrains Mono, monospace'
-      ctx.fillText('LAKSHMI', CHIP.x + CHIP.w / 2, CHIP.y + 74)
-      ctx.fillStyle = '#5f8fa0'
-      ctx.font = '13px JetBrains Mono, monospace'
-      ctx.fillText('embedded engineer', CHIP.x + CHIP.w / 2, CHIP.y + 96)
-      ctx.fillText('LSK', CHIP.x + CHIP.w / 2, CHIP.y + 114)
+      ctx.fillText('LAKSHMI', CHIP.x + CHIP.w / 2, CHIP.y + CHIP.h / 2 + 8)
 
       // components
       nets.forEach((n) => {
