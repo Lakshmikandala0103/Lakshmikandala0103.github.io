@@ -117,7 +117,7 @@ export const projects: Project[] = [
     tech: ['Python', 'CNNs', 'Feature Engineering', 'Dimensionality Reduction', 'Google Colab'],
     github: null,
     caseStudy: null,
-    link: { label: 'Colab Notebooks', url: '/real-estate-ml/' },
+    link: { label: 'Research Paper', url: '/real-estate-ml/paper.pdf', external: true },
   },
   {
     id: 'etl-migration',
