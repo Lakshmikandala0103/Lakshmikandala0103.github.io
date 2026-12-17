@@ -5,6 +5,14 @@ import { containerVariants, fadeUp } from '../../utils/animations'
 
 const leadership = [
   {
+    org: 'Society of Women Engineers (SWE) @ SJSU',
+    role: 'Chair of Professional Development',
+    period: 'Present',
+    mission: 'WOMEN IN ENGINEERING',
+    color: '#f59e0b',
+    desc: 'Chair of Professional Development for the SJSU chapter, supporting the advancement of women in engineering through professional development programming.',
+  },
+  {
     org: 'Step Up Tutoring & UpChieve',
     role: 'Volunteer Tutor',
     period: 'Sep 2023 – Sep 2024',
@@ -45,12 +53,12 @@ const leadership = [
     desc: 'Community of women in tech focused on professional development, networking, and breaking barriers in the technology industry.',
   },
   {
-    org: 'Women Who Code & SWE',
+    org: 'Women Who Code',
     role: 'Member',
     period: 'Active',
     mission: 'TECH COMMUNITY',
     color: '#00c896',
-    desc: 'Active member supporting the advancement of women in engineering through community, events, and mentorship opportunities.',
+    desc: 'Active member of a community supporting women in technology through events, mentorship, and professional growth.',
   },
 ]
 

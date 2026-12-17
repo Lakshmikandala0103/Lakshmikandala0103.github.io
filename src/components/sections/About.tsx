@@ -1,15 +1,7 @@
 import { motion } from 'framer-motion'
 import SectionHeader from '../../ui/SectionHeader'
-import BlueprintCard from '../../ui/BlueprintCard'
 import { meta } from '../../data/meta'
-import { fadeUp, containerVariants } from '../../utils/animations'
-
-const highlights = [
-  { icon: '🧠', label: 'Edge AI & Embedded Systems', desc: 'On-device ML inference with ESP32 and Raspberry Pi, real-time sensor fusion, and embedded firmware development under tight latency constraints.' },
-  { icon: '🗄️', label: 'Data Engineering', desc: 'ETL pipeline development, MongoDB to PostgreSQL migration, query optimization, and relational schema normalization at production scale.' },
-  { icon: '🔬', label: 'Machine Learning Research', desc: 'Multimodal CNN models combining image and tabular data for predictive accuracy improvements, conducted at BLAST AI.' },
-  { icon: '🌐', label: 'Full-Stack Development', desc: 'React, Next.js, Node.js, and Express — building production-quality web applications with clean architecture and thoughtful user experience.' },
-]
+import { fadeUp } from '../../utils/animations'
 
 export default function About() {
   return (
@@ -111,33 +103,35 @@ export default function About() {
             </a>
           </motion.div>
 
-          {/* Right — highlight cards */}
+          {/* Right: photo */}
           <motion.div
-            variants={containerVariants(0.1)}
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            style={{ justifySelf: 'center', width: '100%', maxWidth: '380px', position: 'relative' }}
           >
-            {highlights.map((h) => (
-              <BlueprintCard key={h.label} glowColor="#00b4d8">
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <div style={{
-                    width: '38px', height: '38px', borderRadius: '8px',
-                    background: 'rgba(0,180,216,0.1)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '1rem', flexShrink: 0,
-                  }}>{h.icon}</div>
-                  <div>
-                    <div style={{
-                      fontFamily: 'var(--mono)', fontSize: '0.72rem',
-                      color: 'var(--accent)', letterSpacing: '0.08em',
-                      textTransform: 'uppercase' as const, marginBottom: '0.3rem',
-                    }}>{h.label}</div>
-                    <p style={{ fontSize: '0.83rem', color: 'var(--muted)', lineHeight: 1.6 }}>{h.desc}</p>
-                  </div>
-                </div>
-              </BlueprintCard>
+            <div style={{
+              position: 'relative', borderRadius: '14px', overflow: 'hidden',
+              border: '1px solid rgba(0,180,216,0.35)',
+              boxShadow: '0 0 40px rgba(0,180,216,0.12)',
+            }}>
+              <img
+                src="/about.jpg"
+                alt="Lakshmi Kandala"
+                style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }}
+              />
+            </div>
+            {[
+              { top: -8, left: -8, borderWidth: '2px 0 0 2px' },
+              { top: -8, right: -8, borderWidth: '2px 2px 0 0' },
+              { bottom: -8, left: -8, borderWidth: '0 0 2px 2px' },
+              { bottom: -8, right: -8, borderWidth: '0 2px 2px 0' },
+            ].map((c, i) => (
+              <span key={i} aria-hidden="true" style={{
+                position: 'absolute', width: 22, height: 22,
+                borderStyle: 'solid', borderColor: 'var(--accent)', ...c,
+              }} />
             ))}
           </motion.div>
         </div>

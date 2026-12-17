@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 type Net = {
   id: string
   name: string
-  bus: string
   detail: string
+  href: string
   box: [number, number, number, number] // x, y, w, h of the component
   path: [number, number][]              // from the chip pin to the component edge
   speed: number
@@ -15,16 +15,16 @@ const H = 520
 const CHIP = { x: 325, y: 185, w: 150, h: 150 }
 
 const nets: Net[] = [
-  { id: 'temp', name: 'TEMP', bus: 'I²C', detail: 'I²C · SCL/SDA · temperature sensor at a fixed address', box: [90, 90, 90, 44], path: [[325, 205], [250, 205], [250, 112], [180, 112]], speed: 0.5 },
-  { id: 'imu', name: 'IMU', bus: 'SPI', detail: 'SPI · motion sensor read over a chip-select line', box: [90, 238, 90, 44], path: [[325, 260], [180, 260]], speed: 0.65 },
-  { id: 'radio', name: 'RADIO', bus: 'SPI', detail: 'SPI · LoRa radio module for long-range, low-power links', box: [90, 398, 90, 44], path: [[325, 315], [250, 315], [250, 420], [180, 420]], speed: 0.55 },
-  { id: 'usb', name: 'USB', bus: 'UART', detail: 'UART · serial console for logs and flashing', box: [620, 90, 90, 44], path: [[475, 205], [550, 205], [550, 112], [620, 112]], speed: 0.6 },
-  { id: 'cell', name: 'LOAD CELL', bus: 'ADC', detail: 'ADC · 24-bit converter reading a load cell', box: [620, 238, 90, 44], path: [[475, 260], [620, 260]], speed: 0.45 },
-  { id: 'motor', name: 'MOTOR', bus: 'PWM', detail: 'PWM · timer output driving a motor or actuator', box: [620, 398, 90, 44], path: [[475, 315], [550, 315], [550, 420], [620, 420]], speed: 0.7 },
-  { id: 'xtal', name: 'XTAL', bus: 'CLK', detail: 'CLK · crystal oscillator that sets the system clock', box: [330, 66, 70, 44], path: [[365, 185], [365, 110]], speed: 0.8 },
-  { id: 'led', name: 'LED', bus: 'GPIO', detail: 'GPIO · digital output toggling a status LED', box: [410, 66, 70, 44], path: [[435, 185], [435, 110]], speed: 0.4 },
-  { id: 'dbg', name: 'DEBUG', bus: 'SWD', detail: 'SWD · two-wire debug port for breakpoints and flashing', box: [330, 410, 70, 44], path: [[365, 335], [365, 410]], speed: 0.5 },
-  { id: 'pwr', name: '3V3', bus: 'PWR', detail: 'PWR · regulator feeding the 3.3 V rail', box: [410, 410, 70, 44], path: [[435, 335], [435, 410]], speed: 0.35 },
+  { id: 'about', name: 'ABOUT', detail: 'About: who I am and what I study', href: '#about', box: [76, 90, 104, 44], path: [[325, 205], [250, 205], [250, 112], [180, 112]], speed: 0.5 },
+  { id: 'experience', name: 'EXPERIENCE', detail: 'Experience: internships, research and programs', href: '#experience', box: [76, 238, 104, 44], path: [[325, 260], [180, 260]], speed: 0.65 },
+  { id: 'leadership', name: 'LEADERSHIP', detail: 'Leadership: SWE, Boundary.0 and mentoring', href: '#leadership', box: [76, 398, 104, 44], path: [[325, 315], [250, 315], [250, 420], [180, 420]], speed: 0.55 },
+  { id: 'projects', name: 'PROJECTS', detail: 'Projects: embedded, AI and full-stack builds', href: '#projects', box: [620, 90, 104, 44], path: [[475, 205], [550, 205], [550, 112], [620, 112]], speed: 0.6 },
+  { id: 'coursework', name: 'COURSEWORK', detail: 'Coursework: classes behind the projects', href: '#coursework', box: [620, 238, 104, 44], path: [[475, 260], [620, 260]], speed: 0.45 },
+  { id: 'certs', name: 'CERTS', detail: 'Certifications: badges and credentials', href: '#certifications', box: [620, 398, 104, 44], path: [[475, 315], [550, 315], [550, 420], [620, 420]], speed: 0.7 },
+  { id: 'skills', name: 'SKILLS', detail: 'Skills: languages, hardware and tools', href: '#skills', box: [330, 66, 70, 44], path: [[365, 185], [365, 110]], speed: 0.8 },
+  { id: 'contact', name: 'CONTACT', detail: 'Contact: get in touch', href: '#contact', box: [410, 66, 70, 44], path: [[435, 185], [435, 110]], speed: 0.4 },
+  { id: 'resume', name: 'RESUME', detail: 'Resume: open the PDF', href: '/resume.pdf', box: [330, 410, 70, 44], path: [[365, 335], [365, 410]], speed: 0.5 },
+  { id: 'github', name: 'GITHUB', detail: 'GitHub: code and repositories', href: 'https://github.com/Lakshmikandala0103', box: [410, 410, 70, 44], path: [[435, 335], [435, 410]], speed: 0.35 },
 ]
 
 function lengths(path: [number, number][]) {
@@ -160,11 +160,11 @@ export default function PcbBoard() {
       ctx.textAlign = 'center'
       ctx.fillStyle = '#e8f4f8'
       ctx.font = '600 24px JetBrains Mono, monospace'
-      ctx.fillText('MCU', CHIP.x + CHIP.w / 2, CHIP.y + 74)
+      ctx.fillText('LAKSHMI', CHIP.x + CHIP.w / 2, CHIP.y + 74)
       ctx.fillStyle = '#5f8fa0'
       ctx.font = '13px JetBrains Mono, monospace'
-      ctx.fillText('ESP32-class', CHIP.x + CHIP.w / 2, CHIP.y + 96)
-      ctx.fillText('firmware: C / C++', CHIP.x + CHIP.w / 2, CHIP.y + 114)
+      ctx.fillText('embedded engineer', CHIP.x + CHIP.w / 2, CHIP.y + 96)
+      ctx.fillText('LSK', CHIP.x + CHIP.w / 2, CHIP.y + 114)
 
       // components
       nets.forEach((n) => {
@@ -176,12 +176,9 @@ export default function PcbBoard() {
         ctx.strokeStyle = on ? '#00d4f5' : 'rgba(0,180,216,0.5)'
         ctx.lineWidth = on ? 2 : 1.5
         ctx.stroke()
-        ctx.fillStyle = '#e8f4f8'
-        ctx.font = '600 14px JetBrains Mono, monospace'
-        ctx.fillText(n.name, x + w / 2, y + 21)
-        ctx.fillStyle = on ? '#00d4f5' : '#5f8fa0'
-        ctx.font = '12px JetBrains Mono, monospace'
-        ctx.fillText(n.bus, x + w / 2, y + 37)
+        ctx.fillStyle = on ? '#00d4f5' : '#e8f4f8'
+        ctx.font = '600 13px JetBrains Mono, monospace'
+        ctx.fillText(n.name, x + w / 2, y + h / 2 + 5)
       })
 
       // silkscreen
@@ -214,11 +211,17 @@ export default function PcbBoard() {
     if (found !== hoverRef.current) { hoverRef.current = found; setHover(found) }
   }
   const onLeave = () => { hoverRef.current = null; setHover(null) }
+  const onClick = () => {
+    const n = nets.find((x) => x.id === hoverRef.current)
+    if (!n) return
+    if (n.href.startsWith('#')) document.querySelector(n.href)?.scrollIntoView({ behavior: 'smooth' })
+    else window.open(n.href, '_blank', 'noopener')
+  }
 
   const active = nets.find((n) => n.id === hover)
   const caption = hover === 'chip'
-    ? 'Microcontroller: runs the firmware and talks to every peripheral on the board.'
-    : active ? active.detail : 'Hover a component to light up its bus.'
+    ? 'Lakshmi Kandala: computer engineering, embedded systems.'
+    : active ? active.detail : 'Click a component to jump to that part of the site.'
 
   return (
     <div>
@@ -226,8 +229,9 @@ export default function PcbBoard() {
         ref={canvasRef}
         onMouseMove={onMove}
         onMouseLeave={onLeave}
-        aria-label="Illustration of a microcontroller circuit board with sensors and buses; hover a component to highlight its connection"
-        style={{ width: '100%', display: 'block', cursor: 'crosshair' }}
+        onClick={onClick}
+        aria-label="Circuit board whose components link to the sections of this site; click one to jump there"
+        style={{ width: '100%', display: 'block', cursor: hover && hover !== 'chip' ? 'pointer' : 'default' }}
       />
       <p style={{ fontFamily: 'var(--mono)', fontSize: '0.72rem', color: hover ? 'var(--accent)' : 'var(--muted)', marginTop: '0.6rem', minHeight: '1.2rem' }}>
         {caption}

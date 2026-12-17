@@ -2,11 +2,22 @@ export type ExperienceItem = {
   org: string
   role: string
   period: string
-  type: 'Industry' | 'Research' | 'Leadership' | 'Volunteer' | 'Internship'
+  type: 'Industry' | 'Research' | 'Leadership' | 'Volunteer' | 'Internship' | 'Program'
   bullets: string[]
 }
 
 export const experience: ExperienceItem[] = [
+  {
+    org: "NASA L'SPACE Proposal Writing & Evaluation Experience",
+    role: 'Embedded Systems Engineer, Engineering Subteam (Team 3)',
+    period: 'Fall 2026',
+    type: 'Program',
+    bullets: [
+      'Co-authored a NASA technology proposal for a Prove-Before-Energize interlock that powers a robotic tool changer only when seat, electrical continuity and contact-force checks all agree. Scored 3.31/5 overall and passed the expert panel\'s maturation review.',
+      'Designed the controller and sensing architecture: Teensy 4.1, Hall-effect seat sensor, 24-bit load-cell ADC, an off-by-default power switch gated by an external watchdog, and an F-RAM proof log committed before power is enabled.',
+      'Served as a reviewer on NPWEE Review Panel #7 and earned the Siemens NX CAD skills badge through the program.',
+    ],
+  },
   {
     org: 'Cogent IBS',
     role: 'AI Intern',

@@ -9,6 +9,7 @@ const typeColors: Record<string, string> = {
   Leadership: '#f59e0b',
   Volunteer: '#0096c7',
   Internship: '#008b8b',
+  Program: '#f59e0b',
 }
 
 export default function Experience() {
