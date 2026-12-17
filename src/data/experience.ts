@@ -21,10 +21,11 @@ export const experience: ExperienceItem[] = [
   {
     org: 'Society of Women Engineers (SWE) @ SJSU',
     role: 'Chair of Professional Development',
-    period: 'Present',
+    period: 'Aug 2026 – Present',
     type: 'Leadership',
     bullets: [
-      'Chair of Professional Development for the SJSU chapter, supporting the advancement of women in engineering through professional development programming.',
+      'First point of contact for companies partnering with the SJSU chapter, coordinating their involvement in professional development programming.',
+      'Organize events for members, including Shadow an Engineer and Interview 101.',
     ],
   },
   {

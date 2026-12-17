@@ -7,10 +7,10 @@ const leadership = [
   {
     org: 'Society of Women Engineers (SWE) @ SJSU',
     role: 'Chair of Professional Development',
-    period: 'Present',
+    period: 'Aug 2026 – Present',
     mission: 'WOMEN IN ENGINEERING',
     color: '#f59e0b',
-    desc: 'Chair of Professional Development for the SJSU chapter, supporting the advancement of women in engineering through professional development programming.',
+    desc: 'First point of contact for partner companies, organizing professional development events for members such as Shadow an Engineer and Interview 101.',
   },
   {
     org: 'Step Up Tutoring & UpChieve',
