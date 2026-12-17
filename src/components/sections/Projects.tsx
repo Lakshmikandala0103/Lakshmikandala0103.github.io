@@ -1,128 +1,81 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import SectionHeader from '../../ui/SectionHeader'
-import GlowButton from '../../ui/GlowButton'
 import { projects } from '../../data/projects'
-import { fadeUp, containerVariants } from '../../utils/animations'
 
 export default function Projects() {
+  const [open, setOpen] = useState<string | null>(projects[0]?.id ?? null)
+
   return (
     <section id="projects" style={{ padding: '100px 5vw', position: 'relative', zIndex: 1 }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <SectionHeader
           label="03 · PROJECT MODULES"
-          title="Things I've Built"
-          subtitle="From edge hardware to conversational AI — projects that demonstrate full-system thinking."
+          title="Projects"
+          subtitle="From edge hardware to conversational AI. Open a project for the details and links."
         />
 
-        <motion.div
-          variants={containerVariants(0)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '1.25rem',
-          }}
-        >
-          {projects.map((p) => (
-            <motion.div
-              key={p.id}
-              variants={fadeUp}
-              whileHover={{
-                borderColor: 'rgba(0,180,216,0.5)',
-                boxShadow: '0 0 28px rgba(0,180,216,0.12)',
-                y: -4,
-              }}
-              style={{
-                background: 'var(--card)',
-                border: '1px solid var(--border)',
-                borderRadius: '12px',
-                padding: '1.75rem',
-                display: 'flex', flexDirection: 'column', gap: '0.9rem',
-                position: 'relative', overflow: 'hidden',
-                backdropFilter: 'blur(12px)',
-                transition: 'all 0.25s',
-              }}
-            >
-              {/* Corner accent */}
-              <div style={{
-                position: 'absolute', top: 0, left: 0,
-                width: '12px', height: '12px',
-                borderTop: '2px solid rgba(0,180,216,0.5)',
-                borderLeft: '2px solid rgba(0,180,216,0.5)',
-              }} />
-              <div style={{
-                position: 'absolute', bottom: 0, right: 0,
-                width: '12px', height: '12px',
-                borderBottom: '2px solid rgba(0,180,216,0.5)',
-                borderRight: '2px solid rgba(0,180,216,0.5)',
-              }} />
+        <div style={{ borderTop: '1px solid var(--border)' }}>
+          {projects.map((p, i) => {
+            const isOpen = open === p.id
+            const links: { label: string; url: string }[] = []
+            if (p.github) links.push({ label: 'GitHub', url: p.github })
+            if (p.link) links.push({ label: p.link.label, url: p.link.url })
+            return (
+              <div key={p.id} className="proj-row">
+                <button
+                  className="proj-head"
+                  aria-expanded={isOpen}
+                  aria-controls={`proj-${p.id}`}
+                  onClick={() => setOpen(isOpen ? null : p.id)}
+                >
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--muted)' }}>{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span className="proj-title">{p.title}</span>
+                    <span style={{ display: 'block', fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--accent)' }}>{p.category}</span>
+                  </span>
+                  <span className="proj-chip">{p.status === 'in-progress' ? 'in progress' : 'complete'}</span>
+                  <span className="proj-plus" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                </button>
 
-              {/* Badges */}
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <span style={{
-                  fontFamily: 'var(--mono)', fontSize: '0.67rem',
-                  color: 'var(--accent)', border: '1px solid rgba(0,180,216,0.25)',
-                  borderRadius: '4px', padding: '2px 8px', letterSpacing: '0.06em',
-                }}>
-                  {p.category}
-                </span>
-                {p.status === 'in-progress' && (
-                  <span style={{
-                    fontFamily: 'var(--mono)', fontSize: '0.67rem',
-                    color: 'var(--success)', border: '1px solid rgba(0,200,150,0.25)',
-                    borderRadius: '4px', padding: '2px 8px',
-                  }}>🔧 IN PROGRESS</span>
-                )}
-                {p.flagship && (
-                  <span style={{
-                    fontFamily: 'var(--mono)', fontSize: '0.67rem',
-                    color: '#f59e0b', border: '1px solid rgba(245,158,11,0.25)',
-                    borderRadius: '4px', padding: '2px 8px',
-                  }}>⭐ FLAGSHIP</span>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`proj-${p.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <div style={{ padding: '0.4rem 0.25rem 1.8rem 3.2rem', display: 'grid', gap: '1rem', maxWidth: '52rem' }}>
+                        <p style={{ color: 'var(--text)' }}>{p.description}</p>
+                        <p style={{ fontSize: '0.92rem', color: 'var(--muted)' }}>
+                          <b style={{ color: 'var(--text)', fontWeight: 500 }}>Challenge. </b>{p.challenge}
+                        </p>
+                        <p style={{ fontSize: '0.92rem', color: 'var(--muted)' }}>
+                          <b style={{ color: 'var(--text)', fontWeight: 500 }}>Outcome. </b>{p.outcome}
+                        </p>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {p.tech.map((t) => (
+                            <span key={t} style={{ fontFamily: 'var(--mono)', fontSize: '0.72rem', padding: '3px 10px', borderRadius: '4px', background: 'rgba(0,180,216,0.08)', border: '1px solid var(--border)', color: 'var(--text)' }}>{t}</span>
+                          ))}
+                        </div>
+                        {links.length > 0 && (
+                          <div style={{ display: 'flex', gap: '1.4rem', flexWrap: 'wrap' }}>
+                            {links.map((l) => (
+                              <a key={l.label} className="proj-link" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, lineHeight: 1.3 }}>{p.title}</h3>
-              <p style={{ fontSize: '0.82rem', color: 'var(--muted)', lineHeight: 1.7, flex: 1 }}>{p.description}</p>
-
-              {/* Challenge */}
-              <div style={{
-                borderLeft: '2px solid rgba(0,180,216,0.3)',
-                paddingLeft: '0.75rem',
-              }}>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: '0.65rem', color: 'var(--accent)', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>CHALLENGE</div>
-                <p style={{ fontSize: '0.8rem', color: 'var(--muted)', lineHeight: 1.6 }}>{p.challenge}</p>
-              </div>
-
-              {/* Tech stack */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                {p.tech.map(t => (
-                  <span key={t} style={{
-                    fontFamily: 'var(--mono)', fontSize: '0.68rem',
-                    padding: '2px 8px', borderRadius: '4px',
-                    background: 'rgba(0,180,216,0.08)',
-                    border: '1px solid rgba(0,180,216,0.15)',
-                    color: 'var(--accent)',
-                  }}>{t}</span>
-                ))}
-              </div>
-
-              {/* GitHub link */}
-              {p.github && (
-                <GlowButton href={p.github} target="_blank" rel="noreferrer" variant="ghost" style={{ alignSelf: 'flex-start', padding: '0.4rem 1rem', fontSize: '0.78rem' }}>
-                  GitHub →
-                </GlowButton>
-              )}
-              {p.link && (
-                <GlowButton href={p.link.url} target={p.link.external ? '_blank' : undefined} rel="noreferrer" variant="ghost" style={{ alignSelf: 'flex-start', padding: '0.4rem 1rem', fontSize: '0.78rem' }}>
-                  {p.link.label} →
-                </GlowButton>
-              )}
-            </motion.div>
-          ))}
-        </motion.div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

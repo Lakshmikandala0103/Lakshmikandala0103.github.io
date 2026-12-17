@@ -102,6 +102,24 @@ export const projects: Project[] = [
     caseStudy: null,
   },
   {
+    id: 'job-application-bot',
+    title: 'Job Application Bot',
+    subtitle: 'AI-assisted job search, resume tailoring and application tracker',
+    description:
+      'A full-stack tool that finds internships from 14 sources, tailors a one-page resume and cover letter to each posting, tracks every application on a Kanban board, and sends Discord alerts for new matches.',
+    category: 'Full-Stack · Automation · AI',
+    status: 'completed',
+    flagship: false,
+    challenge:
+      'Matching free-text job descriptions to the right resume content, and keeping jobs from many sources deduplicated and filtered.',
+    outcome:
+      'Deployed with a React front end and Node/TypeScript back end. Source is private; the live demo is public.',
+    tech: ['TypeScript', 'Node.js', 'React', 'Playwright', 'Claude API', 'Turso'],
+    github: null,
+    caseStudy: null,
+    link: { label: 'Live demo', url: 'https://job-application-bot-nine.vercel.app', external: true },
+  },
+  {
     id: 'real-estate-ml',
     title: 'Multimodal Real Estate Price Estimator',
     subtitle: 'CNN model fusing images and tabular data for property valuation',
