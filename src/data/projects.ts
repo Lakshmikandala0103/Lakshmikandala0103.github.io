@@ -11,9 +11,27 @@ export type Project = {
   tech: string[]
   github: string | null
   caseStudy: string | null
+  link?: { label: string; url: string; external?: boolean }
 }
 
 export const projects: Project[] = [
+  {
+    id: 'cinderwatch',
+    title: 'Cinderwatch: Wildfire Detection Node',
+    subtitle: 'Solar-powered LoRaWAN sensor node for early wildfire detection',
+    description:
+      'Senior capstone (4-person team): an ESP32 node that reads temperature, humidity, PM2.5 and CO, runs multi-sensor detection logic on-device, and reports over LoRaWAN/TTN to a Node.js and React dashboard.',
+    category: 'Embedded Systems · IoT · Senior Capstone',
+    status: 'in-progress',
+    flagship: true,
+    challenge:
+      'Avoiding false alarms from a noisy gas sensor. CO readings during warm-up triggered false alerts until the firmware ignored them and learned a baseline afterward.',
+    outcome:
+      'Detection logic (NORMAL/WATCH/ALERT) passes 24/24 labeled test cases. The 195B test plan targets at least 95% LoRa packet delivery over 24 h, 72 h solar operation, and 0 false alerts. Demoed to a local fire department.',
+    tech: ['ESP32', 'C++', 'Arduino/PlatformIO', 'Wokwi', 'LoRaWAN/TTN', 'Node.js', 'React', 'Git'],
+    github: null,
+    caseStudy: null,
+  },
   {
     id: 'edge-ai',
     title: 'Edge AI Smart Entry Assistant',
@@ -21,15 +39,16 @@ export const projects: Project[] = [
     description:
       'A context-aware cyber-physical system that detects multi-user presence near a door, predicts departure intent, and triggers personalized reminders — all running on-device with no cloud dependency.',
     category: 'Embedded AI · Edge Computing',
-    status: 'in-progress',
-    flagship: true,
+    status: 'completed',
+    flagship: false,
     challenge:
       'Running reliable ML inference on a microcontroller with tight memory and latency constraints while handling noisy BLE RSSI signals and multiple simultaneous users.',
     outcome:
-      'Full system architecture designed with event-driven firmware, signal processing pipeline, and intent-classification model optimized for ESP32/Raspberry Pi deployment.',
-    tech: ['C++', 'Python', 'ESP32', 'Raspberry Pi', 'BLE RSSI', 'Edge AI', 'Signal Processing', 'State Machines'],
+      'Complete system architecture with event-driven firmware, a signal-processing pipeline, and an intent-classification model sized for ESP32/Raspberry Pi. Built and validated end to end in a Wokwi ESP32 simulation.',
+    tech: ['C++', 'Python', 'ESP32', 'Raspberry Pi', 'BLE RSSI', 'Edge AI', 'Signal Processing', 'State Machines', 'Wokwi'],
     github: null,
     caseStudy: null,
+    link: { label: 'Wokwi Simulation', url: 'https://wokwi.com/projects/481445168570159105', external: true },
   },
   {
     id: 'numina',
@@ -45,7 +64,7 @@ export const projects: Project[] = [
     outcome:
       'Functional conversational AI app with intent recognition, context management, and structured financial dialogue flows.',
     tech: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'IBM watsonx', 'Figma'],
-    github: 'https://github.com/japath59/numina',
+    github: 'https://github.com/Lakshmikandala0103/numina',
     caseStudy: null,
   },
   {
@@ -64,6 +83,7 @@ export const projects: Project[] = [
     tech: ['Python', 'CNNs', 'Feature Engineering', 'Dimensionality Reduction', 'Google Colab'],
     github: null,
     caseStudy: null,
+    link: { label: 'Colab Notebooks', url: '/real-estate-ml/' },
   },
   {
     id: 'etl-migration',

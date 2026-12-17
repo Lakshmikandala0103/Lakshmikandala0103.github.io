@@ -115,6 +115,11 @@ export default function Projects() {
                   GitHub →
                 </GlowButton>
               )}
+              {p.link && (
+                <GlowButton href={p.link.url} target={p.link.external ? '_blank' : undefined} rel="noreferrer" variant="ghost" style={{ alignSelf: 'flex-start', padding: '0.4rem 1rem', fontSize: '0.78rem' }}>
+                  {p.link.label} →
+                </GlowButton>
+              )}
             </motion.div>
           ))}
         </motion.div>
