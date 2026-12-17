@@ -33,6 +33,23 @@ export const projects: Project[] = [
     caseStudy: null,
   },
   {
+    id: 'nasa-lspace-pbe',
+    title: "NASA L'SPACE: Prove-Before-Energize Interlock",
+    subtitle: 'Fail-safe power interlock for robotic tool changers, written as a NASA technology proposal',
+    description:
+      "A safety interlock that powers a robotic tool only when three independent checks agree: seat, electrical continuity and contact force. Proposal written in the NASA L'SPACE Proposal Writing & Evaluation Experience (Fall 2026, Team 3); I was the embedded systems engineer on the engineering subteam.",
+    category: 'Embedded Systems · Robotics · NASA Proposal',
+    status: 'completed',
+    flagship: false,
+    challenge:
+      'On the Moon and Mars, dust can make a connection look ready when it is not, and powering a bad connection can damage the tool or arm. The design has to prove the connection before power turns on, and fail safe if a sensor or the controller fails.',
+    outcome:
+      'Designed the Teensy 4.1 controller, Hall-effect seat sensing, 24-bit load-cell ADC, off-by-default power switch with external watchdog, and an F-RAM proof log committed before power. Scored 3.31/5 overall and 3.66/5 on technical merit from the expert panel. This is a proposal; the hardware has not been built.',
+    tech: ['Teensy 4.1', 'C++', 'Hall-effect Sensing', 'ADS1220 ADC', 'Fail-safe Design', 'Watchdog', 'F-RAM', 'Siemens NX'],
+    github: null,
+    caseStudy: null,
+  },
+  {
     id: 'edge-ai',
     title: 'Edge AI Smart Entry Assistant',
     subtitle: 'Context-aware cyber-physical system with on-device AI inference',
@@ -49,6 +66,23 @@ export const projects: Project[] = [
     github: null,
     caseStudy: null,
     link: { label: 'Wokwi Simulation', url: 'https://wokwi.com/projects/481445168570159105', external: true },
+  },
+  {
+    id: 'nasa-lspace-pbe',
+    title: "NASA L'SPACE: Prove-Before-Energize Interlock",
+    subtitle: 'NASA technology proposal for a safe-power interlock on robotic tool changers',
+    description:
+      "A proposal written in the NASA L'SPACE Proposal Writing & Evaluation Experience (Team 3). The interlock turns tool power on only when seat, continuity and contact-force checks all agree, and logs every decision before power is enabled.",
+    category: 'Embedded Systems · Robotics · NASA Proposal',
+    status: 'completed',
+    flagship: false,
+    challenge:
+      'Lunar dust can make a tool connection look ready when it is not. The design has to refuse power on any disagreement between sensors, and stay unpowered while the controller is off, resetting or hung.',
+    outcome:
+      'I designed the controller and sensing: Teensy 4.1, Hall-effect seat sensor, 24-bit load-cell ADC, off-by-default power switch with external watchdog, and an F-RAM proof log written before power. Scored 3.31/5 overall and passed the maturation review. This is a proposal; the hardware has not been built.',
+    tech: ['Teensy 4.1', 'C++', 'Hall-effect sensing', 'ADS1220', 'F-RAM', 'Fail-safe design', 'Siemens NX'],
+    github: null,
+    caseStudy: null,
   },
   {
     id: 'numina',
