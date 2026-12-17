@@ -68,23 +68,6 @@ export const projects: Project[] = [
     link: { label: 'Wokwi Simulation', url: 'https://wokwi.com/projects/481445168570159105', external: true },
   },
   {
-    id: 'nasa-lspace-pbe',
-    title: "NASA L'SPACE: Prove-Before-Energize Interlock",
-    subtitle: 'NASA technology proposal for a safe-power interlock on robotic tool changers',
-    description:
-      "A proposal written in the NASA L'SPACE Proposal Writing & Evaluation Experience (Team 3). The interlock turns tool power on only when seat, continuity and contact-force checks all agree, and logs every decision before power is enabled.",
-    category: 'Embedded Systems · Robotics · NASA Proposal',
-    status: 'completed',
-    flagship: false,
-    challenge:
-      'Lunar dust can make a tool connection look ready when it is not. The design has to refuse power on any disagreement between sensors, and stay unpowered while the controller is off, resetting or hung.',
-    outcome:
-      'I designed the controller and sensing: Teensy 4.1, Hall-effect seat sensor, 24-bit load-cell ADC, off-by-default power switch with external watchdog, and an F-RAM proof log written before power. Scored 3.31/5 overall and passed the maturation review. This is a proposal; the hardware has not been built.',
-    tech: ['Teensy 4.1', 'C++', 'Hall-effect sensing', 'ADS1220', 'F-RAM', 'Fail-safe design', 'Siemens NX'],
-    github: null,
-    caseStudy: null,
-  },
-  {
     id: 'numina',
     title: 'Numina — AI Finance Assistant',
     subtitle: 'Conversational AI personal finance app powered by IBM watsonx',

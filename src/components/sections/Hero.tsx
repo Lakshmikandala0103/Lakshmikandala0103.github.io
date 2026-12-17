@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import SensorScope from '../../ui/SensorScope'
+import PcbBoard from '../../ui/PcbBoard'
 import { meta } from '../../data/meta'
 
 const iconProps = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
@@ -59,10 +59,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
-          <SensorScope />
-          <p style={{ fontFamily: 'var(--mono)', fontSize: '0.68rem', color: 'var(--muted)', marginTop: '0.7rem' }}>
-            A simulation of the Cinderwatch detection logic. Click the plot to inject a smoke event.
-          </p>
+          <PcbBoard />
         </motion.div>
       </div>
     </section>
