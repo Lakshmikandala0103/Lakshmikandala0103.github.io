@@ -36,18 +36,11 @@ export default function About() {
               borderRadius: '8px',
               background: 'rgba(0,180,216,0.03)',
             }}>
-              <div style={{ marginBottom: '0.75rem' }}>
+              <div>
                 <div style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.2rem' }}>San Jose State University</div>
                 <div style={{ color: 'var(--muted)' }}>B.S. Computer Engineering · Aug 2024 – May 2027</div>
                 <div style={{ color: 'var(--muted)', fontSize: '0.68rem', marginTop: '0.25rem' }}>
                   Boundary.0 · Rewriting the Code · Women Who Code · SWE
-                </div>
-              </div>
-              <div style={{ borderTop: '1px solid rgba(0,180,216,0.1)', paddingTop: '0.75rem' }}>
-                <div style={{ color: 'var(--text)', fontWeight: 600, marginBottom: '0.2rem' }}>De Anza College</div>
-                <div style={{ color: 'var(--muted)' }}>A.S. Computer Engineering · Sep 2022 – Jun 2024</div>
-                <div style={{ color: 'var(--muted)', fontSize: '0.68rem', marginTop: '0.25rem' }}>
-                  Humanities Mellon Scholar · Mentors at De Anza · DASG
                 </div>
               </div>
             </div>
