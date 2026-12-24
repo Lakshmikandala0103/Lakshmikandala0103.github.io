@@ -17,8 +17,34 @@
   --card:      rgba(4,18,20,0.85);
   --grid:      rgba(0,180,216,0.05);
   --glow:      rgba(0,180,216,0.18);
+  --nav-bg:    rgba(2,13,15,0.92);
+  --nav-bg-solid: rgba(2,13,15,0.97);
+  --on-accent: #020d0f;
   --sans:      'Space Grotesk', sans-serif;
   --mono:      'JetBrains Mono', monospace;
+}
+
+/* Light mode */
+:root.light {
+  --bg:        #f0fafb;
+  --bg2:       #e2f4f7;
+  --bg3:       #d4eef3;
+  --accent:    #0077a8;
+  --accent2:   #005f87;
+  --success:   #00897b;
+  --text:      #041214;
+  --muted:     #2d6e80;
+  --border:    rgba(0,119,168,0.2);
+  --card:      rgba(255,255,255,0.85);
+  --grid:      rgba(0,119,168,0.06);
+  --glow:      rgba(0,119,168,0.15);
+  --nav-bg:    rgba(240,250,251,0.92);
+  --nav-bg-solid: rgba(240,250,251,0.98);
+  --on-accent: #ffffff;
+}
+
+html.theme-transitioning, html.theme-transitioning *, html.theme-transitioning *::before, html.theme-transitioning *::after {
+  transition: background-color 0.6s ease, border-color 0.6s ease, color 0.6s ease, box-shadow 0.6s ease, fill 0.6s ease !important;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

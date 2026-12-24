@@ -169,7 +169,7 @@ export default function Contact() {
                     padding: '0.75rem',
                     borderRadius: '6px',
                     background: 'var(--accent)',
-                    color: '#020d0f',
+                    color: 'var(--on-accent)',
                     fontFamily: 'var(--sans)',
                     fontSize: '0.875rem',
                     fontWeight: 600,

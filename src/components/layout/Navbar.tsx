@@ -22,6 +22,37 @@ export default function Navbar() {
   const active = useActiveSection(sectionIds)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isDark, setIsDark] = useState(() => {
+    try { return localStorage.getItem('theme') !== 'light' } catch { return true }
+  })
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light', !isDark)
+  }, [isDark])
+
+  const toggleTheme = () => {
+    const root = document.documentElement
+    root.classList.add('theme-transitioning')
+    const next = !isDark
+    setIsDark(next)
+    try { localStorage.setItem('theme', next ? 'dark' : 'light') } catch { /* ignore */ }
+    window.setTimeout(() => root.classList.remove('theme-transitioning'), 900)
+  }
+
+  const themeButton = (
+    <button
+      onClick={toggleTheme}
+      aria-label="Toggle light and dark mode"
+      style={{
+        fontFamily: 'var(--mono)', fontSize: '0.7rem', letterSpacing: '0.08em',
+        color: 'var(--accent)', background: 'rgba(0,180,216,0.08)',
+        border: '1px solid rgba(0,180,216,0.3)', borderRadius: '999px',
+        padding: '0.35rem 0.8rem', cursor: 'pointer', marginLeft: '1rem', flexShrink: 0,
+      }}
+    >
+      {isDark ? '☀️ LIGHT' : '🌙 DARK'}
+    </button>
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -41,7 +72,7 @@ export default function Navbar() {
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '0.9rem 5vw',
-          background: scrolled ? 'rgba(2,13,15,0.92)' : 'transparent',
+          background: scrolled ? 'var(--nav-bg)' : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
           borderBottom: scrolled ? '1px solid rgba(0,180,216,0.12)' : '1px solid transparent',
           transition: 'all 0.35s ease',
@@ -108,6 +139,8 @@ export default function Navbar() {
           })}
         </ul>
 
+        {themeButton}
+
         <button
           onClick={() => setMenuOpen((o) => !o)}
           aria-label="Toggle menu"
@@ -137,7 +170,7 @@ export default function Navbar() {
               position: 'fixed',
               top: '60px', left: 0, right: 0,
               zIndex: 99,
-              background: 'rgba(2,13,15,0.97)',
+              background: 'var(--nav-bg-solid)',
               borderBottom: '1px solid rgba(0,180,216,0.15)',
               padding: '1.5rem 5vw',
               display: 'flex',

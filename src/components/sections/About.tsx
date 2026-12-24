@@ -119,7 +119,7 @@ export default function About() {
               <img
                 src="/about.jpg"
                 alt="Lakshmi Kandala"
-                style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }}
+                style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', objectPosition: 'center top' }}
               />
             </div>
             {[

@@ -42,7 +42,7 @@ export default function GlowButton({
   }
 
   const variants: Record<string, React.CSSProperties> = {
-    primary: { background: color, color: '#020d0f' },
+    primary: { background: color, color: 'var(--on-accent)' },
     ghost: { background: `${color}12`, color: color, border: `1px solid ${color}40` },
     outline: { background: 'transparent', color: color, border: `1px solid ${color}` },
   }
